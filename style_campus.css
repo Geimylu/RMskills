@@ -1,0 +1,183 @@
+:root {
+    --primary: #E53E3E;
+    --bg-dark: #0a0a0a;
+    --card-bg: #161616;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background-color: var(--bg-dark); color: var(--white); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* TOP BAR */
+.top-bar { background-color: var(--primary); padding: 10px 0; position: sticky; top: 0; z-index: 1000; }
+.top-bar-content, .whatsapp-links { display: flex; justify-content: center; align-items: center; gap: 15px; font-weight: 700; font-size: 0.9rem; }
+.whatsapp-links a { color: white; text-decoration: none; display: flex; align-items: center; gap: 5px; }
+
+/* HEADER & FLYER */
+.campus-main { padding: 40px 0; }
+.campus-header-text { text-align: center; margin-bottom: 30px; }
+.campus-header-text h1 { font-size: 3rem; font-weight: 900; }
+.campus-header-text h1 span { color: var(--primary); }
+.flyer-container { text-align: center; margin-bottom: 50px; }
+.flyer-img { width: 100%; max-width: 500px; border: 8px solid var(--primary); border-radius: 20px; box-shadow: 0 0 40px rgba(229, 62, 62, 0.3); }
+
+/* GRID DE INFORMACIÓN ORGANIZADO */
+/* --- CONTENEDOR GENERAL --- */
+.campus-info-container {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* FILA DE ARRIBA (Fecha y Lugar) */
+.top-info-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Dos iguales al lado */
+    gap: 25px;
+}
+
+/* CAJA DE ENTRENADORES (Abajo y Horizontal) */
+.coaches-card-horizontal {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    border-top: 4px solid var(--primary);
+    text-align: center;
+}
+
+.coaches-flex {
+    display: flex;
+    justify-content: space-around; /* Los separa equitativamente */
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+    flex-wrap: wrap; /* Para que en pantallas medianas no se rompa */
+}
+
+.coach-item-horizontal {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+}
+
+.coach-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50% !important;
+    object-fit: cover;
+    border: 3px solid var(--primary);
+}
+
+.coach-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 700;
+}
+
+/* --- RESPONSIVE CELULAR 📱 --- */
+@media (max-width: 768px) {
+    .top-info-row {
+        grid-template-columns: 1fr; /* Una debajo de otra */
+    }
+    
+    .coach-item-horizontal {
+        flex-direction: column; /* Foto arriba, texto abajo en cel */
+        text-align: center;
+    }
+    
+    .coaches-flex {
+        gap: 50px;
+    }
+}
+.campus-info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; /* Aumentamos el espacio entre las cajas negras ↔️ */
+    margin-top: 50px;
+    margin-bottom: 80px; /* Separación generosa con lo que sigue abajo ⬇️ */
+    align-items: start;
+}
+.info-card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border-top: 4px solid var(--primary);
+}
+
+.info-card h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.1rem; text-transform: uppercase; }
+.card-text { font-size: 1.1rem; margin-bottom: 10px; }
+.map-link { color: var(--primary); font-size: 0.85rem; text-decoration: underline; }
+
+/* ENTRENADORES EN CÍRCULO */
+.coach-item { margin-top: 25px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
+.coach-img {
+    width: 140px; height: 140px; 
+    border-radius: 50% !important; 
+    object-fit: cover; 
+    border: 3px solid var(--primary);
+    margin-bottom: 10px;
+}
+.coach-item h4 { font-size: 1rem; margin-bottom: 5px; }
+
+.instagram-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+    color: white !important; padding: 5px 15px; border-radius: 20px;
+    text-decoration: none; font-size: 0.8rem; font-weight: 600;
+}
+
+/* SECCIÓN EXTRA EDADES/INCLUYE */
+.extra-info-container {
+    display: flex; justify-content: center; gap: 40px;
+    background: var(--card-bg); padding: 25px; border-radius: 15px;
+    margin-bottom: 40px; flex-wrap: wrap;
+}
+.detail-item { display: flex; align-items: center; gap: 15px; }
+.detail-item i { font-size: 2rem; color: var(--primary); }
+.detail-item h3 { font-size: 0.9rem; color: var(--primary); }
+
+/* WHATSAPP FINAL */
+.campus-description {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 100px; /* Aumentamos el margen de abajo para que no pegue con el footer ⬇️ */
+    padding: 0 20px;
+}
+
+.campus-description p {
+    margin-bottom: 40px; /* Espacio entre el texto de basket y el botón verde 🏀 */
+    font-size: 1.2rem;
+    line-height: 1.6;
+}
+
+.btn-whatsapp-final {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #25D366;
+    color: white;
+    padding: 22px 50px; /* Botón más grande y cómodo */
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.3rem;
+    transition: transform 0.3s ease;
+    margin-bottom: 40px; /* Espacio debajo del botón */
+}
+.btn-whatsapp-final:hover { transform: scale(1.05); }
+
+.back-link a { color: var(--primary); text-decoration: none; }
+
+/* RESPONSIVE CELULAR */
+@media (max-width: 768px) {
+    .top-bar { display: none; }
+    .campus-header-text h1 { font-size: 2.2rem; }
+    .campus-info-grid { grid-template-columns: 1fr; } /* Se pone uno debajo de otro */
+    .extra-info-container { flex-direction: column; gap: 20px; }
+    .coach-img { width: 120px; height: 120px; }
+}
